@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light theme variables */
+  --color-background: #ffffff;
+  --color-surface: #f5f5f5;
+  --color-primary: #0a0a0a;
+  --color-secondary: #ffffff;
+  --color-accent: #00f0ff;
+}
+
+[data-theme='dark'] {
+  /* Dark theme variables */
+  --color-background: #0a0a0a;
+  --color-surface: #121212;
+  --color-primary: #ffffff;
+  --color-secondary: #aaaaaa;
+  --color-accent: #00f0ff;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Neon glow effect utility */
+.neon-glow {
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.7), 0 0 16px rgba(0, 240, 255, 0.4);
+}
+
+.neon-glow:hover {
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.9), 0 0 24px rgba(0, 240, 255, 0.6);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}

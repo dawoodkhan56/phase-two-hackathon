@@ -1,55 +1,81 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT:
+Version change: N/A (initial creation) → 1.0.0
+Modified principles: None (new project)
+Added sections: All sections (initial constitution)
+Removed sections: None
+Templates requiring updates: ✅ Updated - N/A (first version)
+Follow-up TODOs: None
+-->
+# Todo Full-Stack Web Application (Phase II) Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development (NON-NEGOTIABLE)
+All development follows strict spec-driven methodology: Specifications written and approved → Tasks derived → Implementation follows specs exactly; No feature implemented without prior spec approval; Changes to implementation require spec updates first.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Secure Authentication & Authorization
+All API endpoints require JWT authentication; User data must be isolated - each user only accesses their own tasks; Stateless JWT-based authentication for all API calls; No unauthenticated API access allowed.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Modular Architecture with Agents
+Implementation uses agents, sub-agents, and skills for modular operations; Clear separation between frontend and backend code; Frontend components organized in `/components`, pages and layouts in `/app`; Backend routes under `/api/` with centralized error handling.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Frontend-Backend Separation
+Frontend built with Next.js 16+ (App Router) using TypeScript and Tailwind CSS; Backend built with FastAPI returning JSON responses using Pydantic models; API communication follows RESTful conventions with standardized endpoints; Centralized API client handles JWT attachment.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Test-First Approach (NON-NEGOTIABLE)
+TDD mandatory: Tests written → User approved → Tests fail → Then implement; All features must pass integration tests before deployment; Red-Green-Refactor cycle strictly enforced; Comprehensive coverage for both frontend and backend.
 
-### [PRINCIPLE_6_NAME]
+### VI. Performance and User Experience
+Responsive UI with Tailwind CSS and Framer Motion for animations; Optimized database queries and efficient API responses; Minimal latency for user interactions; Smooth, interactive user experience with proper loading states.
 
+## Technology Stack Requirements
 
-[PRINCIPLE__DESCRIPTION]
+### Frontend Technology
+- Next.js 16+ (App Router) with TypeScript
+- Tailwind CSS for styling
+- Framer Motion for animations
+- Better Auth for authentication
+- Responsive design principles applied throughout
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Backend Technology
+- FastAPI framework with Pydantic models
+- Neon Serverless PostgreSQL for database
+- SQLModel for database operations
+- JWT middleware for authentication validation
+- RESTful API design with consistent error handling
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Security Requirements
+- No hardcoded secrets in code - use environment variables
+- JWT-based authentication for all API calls
+- User data isolation with proper access controls
+- Input validation and sanitization
+- Secure API endpoint design
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Implementation Process
+1. Read and understand feature specifications at `specs/features/[feature].md`
+2. Implement backend services following `backend/CLAUDE.md` guidelines
+3. Implement frontend components following `frontend/CLAUDE.md` guidelines
+4. Assign tasks to appropriate agents and sub-agents
+5. Use modular skills for CRUD operations, authentication, API clients, etc.
+6. Test and iterate until all acceptance criteria met
+
+### API Design Standards
+- Base path: `/api`
+- RESTful conventions for all endpoints
+- Standardized endpoint patterns:
+  - GET `/api/{user_id}/tasks` - retrieve user's tasks
+  - POST `/api/{user_id}/tasks` - create new task
+  - GET `/api/{user_id}/tasks/{id}` - retrieve specific task
+  - PUT `/api/{user_id}/tasks/{id}` - update task
+  - DELETE `/api/{user_id}/tasks/{id}` - delete task
+  - PATCH `/api/{user_id}/tasks/{id}/complete` - toggle task completion
+- Consistent error responses using HTTPException
+- Proper status codes for all operations
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All development must comply with this constitution; Deviations require explicit approval and constitution amendment; Code reviews must verify constitutional compliance; Changes to core principles require stakeholder approval and migration planning.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-09 | **Last Amended**: 2026-01-09
