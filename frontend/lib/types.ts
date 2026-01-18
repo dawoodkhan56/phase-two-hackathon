@@ -28,7 +28,7 @@ export interface ApiResponse<T> {
 
 export interface TaskApiResponse extends ApiResponse<Task> {}
 export interface TasksApiResponse extends ApiResponse<Task[]> {}
-export interface AuthResponse extends ApiResponse<{ user: User; token: string; }>
+export interface AuthResponse extends ApiResponse<{ user: User; token: string }> {}
 
 // Theme Configuration - Type definition for theme management
 export type Theme = 'light' | 'dark';

@@ -12,7 +12,7 @@ export default function SignupPage() {
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
-  const handleSignup = async ({ email, password, name }: { email: string; password: string; name: string }) => {
+  const handleSignup = async ({ email, password, name }: { email: string; password: string; name?: string }) => {
     setLoading(true);
     setError(null);
 
